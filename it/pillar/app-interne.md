@@ -8,6 +8,7 @@ title: "App interne, operations e magazzino"
 description: "Copia-incolla, Excel e WhatsApp che tengono in piedi i processi: le app interne usabili che tolgono il caos senza software da multinazionale."
 image: /assets/images/pillars/app-interne.jpg
 alt_url: /en/pillar/internal-apps/
+last_modified_at: 2026-08-19
 ---
 
 In quasi ogni azienda che funziona c'è una persona — chiamiamola Maria — che *è* il sistema. Tiene insieme i processi a forza di Excel, WhatsApp, copia-incolla e memoria. Funziona finché c'è lei, finché non sbaglia, finché non va in ferie. Poi c'è il magazzino che dice una cosa e il sito che ne dice un'altra, il tecnico in strada che chiama per sapere dove deve andare, l'officina che lavora su un foglio stampato, i turni gestiti in un gruppo WhatsApp. Questa guida raccoglie gli articoli su come trasformare quel caos operativo in **app interne** usabili: strumenti che tolgono lavoro alle persone invece di aggiungere un login, senza comprare un software da multinazionale che nessuno userà.

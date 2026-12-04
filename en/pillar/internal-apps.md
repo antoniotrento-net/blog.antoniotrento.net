@@ -8,6 +8,7 @@ title: "Internal apps, operations & inventory"
 description: "Copy-paste, Excel and WhatsApp holding processes together: usable internal apps that remove the chaos without enterprise software."
 image: /assets/images/pillars/app-interne.jpg
 alt_url: /it/pillar/app-interne/
+last_modified_at: 2026-08-19
 ---
 
 In almost every company that works there is a person — let's call her Maria — who *is* the system. She holds processes together with Excel, WhatsApp, copy-paste and memory. It works as long as she's there, as long as she doesn't make a mistake, as long as she doesn't go on holiday. Then there's the warehouse that says one thing and the website that says another, the technician on the road who calls to find out where he has to go, the workshop that works off a printed sheet, shifts managed in a WhatsApp group. This guide collects the articles on how to turn that operational chaos into usable **internal apps**: tools that take work off people instead of adding a login, without buying enterprise software that nobody will use.

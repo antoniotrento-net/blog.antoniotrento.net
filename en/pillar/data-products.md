@@ -8,6 +8,7 @@ title: "Dashboards, KPIs & data decisions"
 description: "Numbers scattered across six tools, late reports, gut-feel calls: how to get ONE dashboard and data products the owner actually opens."
 image: /assets/images/pillars/prodotti-dati.jpg
 alt_url: /it/pillar/prodotti-dati/
+last_modified_at: 2026-08-18
 ---
 
 Your company's numbers exist. The problem is they live in six different places — ERP, e-commerce, spreadsheets, the bank, ads, people's heads — and none of those places talks to the others. So every simple question («how are we doing?») becomes a small investigation, and every important decision ends up being made on last month instead of yesterday. This guide collects the articles on how to turn those scattered data into **a dashboard and data products** the owner actually opens, every morning, in twenty seconds.

@@ -10,10 +10,8 @@
 {%- if page.layout == 'post' and page.date > site.time -%}
   {%- assign seo_noindex = true -%}
 {%- endif -%}
-<meta name="description" content="{{ page.description | default: site.description }}">
-{%- if page.keywords %}
-<meta name="keywords" content="{{ page.keywords | join: ',' }}">
-{%- endif %}
+{%- assign seo_description = page.description | default: site.description | escape -%}
+<meta name="description" content="{{ seo_description }}">
 <meta name="author" content="{{ page.author | default: site.author.name }}">
 {%- if seo_noindex %}
 <meta name="robots" content="noindex, follow">
@@ -21,37 +19,43 @@
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ page.title | default: site.title }}">
-<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ seo_description }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ page.image | default: site.og_image | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}it_IT{% endif %}">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page.title | default: site.title }}">
-<meta name="twitter:description" content="{{ page.description | default: site.description }}">
+<meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+<meta name="twitter:description" content="{{ seo_description }}">
 <meta name="twitter:image" content="{{ page.image | default: site.og_image | absolute_url }}">
 
-{%- if page.lang -%}
-  {%- assign this_url = page.url -%}
-  {%- assign alt_url = page.alt_url -%}
+{%- if page.lang and seo_noindex == false and page.alt_url -%}
   {%- assign alt_lang = 'en' -%}
   {%- if lang == 'en' -%}{%- assign alt_lang = 'it' -%}{%- endif -%}
-  {%- assign alt_hit = nil -%}
-  {%- if alt_url -%}
-    {%- assign alt_hit = site.posts | where: "url", alt_url | first -%}
-    {%- unless alt_hit -%}{%- assign alt_hit = site.pages | where: "url", alt_url | first -%}{%- endunless -%}
+  {%- if page.layout == 'post' -%}
+    {%- assign alt_hit = site.posts | where: 'url', page.alt_url | first -%}
+  {%- else -%}
+    {%- assign alt_hit = site.pages | where: 'url', page.alt_url | first -%}
   {%- endif -%}
-  <link rel="alternate" hreflang="{{ lang }}" href="{{ this_url | absolute_url }}">
-  {%- if alt_hit -%}
-  <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_url | absolute_url }}">
-  <meta property="og:locale:alternate" content="{% if alt_lang == 'en' %}en_US{% else %}it_IT{% endif %}">
+  {%- if alt_hit.layout == 'pillar' and alt_hit.image == nil -%}
+    {%- assign alt_hit = nil -%}
   {%- endif -%}
-  <link rel="alternate" hreflang="x-default" href="{{ '/it/' | absolute_url }}">
+  {%- if alt_hit and alt_hit.sitemap != false and alt_hit.lang == alt_lang and alt_hit.alt_url == page.url %}
+    {%- assign default_url = page.url -%}
+    {%- if lang != site.default_lang -%}{%- assign default_url = alt_hit.url -%}{%- endif %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_hit.url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ default_url | absolute_url }}">
+<meta property="og:locale:alternate" content="{% if alt_lang == 'en' %}en_US{% else %}it_IT{% endif %}">
+  {%- endif %}
 {%- endif %}
 
+{%- assign author_url = site.main_site | append: '/' -%}
+{%- assign author_id = author_url | append: '#antonio' -%}
 {%- if page.layout == 'post' -%}
+  {%- assign article_author = page.author | default: site.author.name -%}
   {%- assign pillar = site.data.pillars[lang][page.pillar] -%}
   {%- if lang == 'it' -%}{%- assign home_crumb = '/it/' -%}{%- assign home_name = 'Blog' -%}
   {%- else -%}{%- assign home_crumb = '/en/' -%}{%- assign home_name = 'Blog' -%}{%- endif -%}
@@ -64,17 +68,19 @@
       "headline": {{ page.title | jsonify }},
       "description": {{ page.description | default: "" | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-      "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
       "inLanguage": {% if lang == 'en' %}"en-US"{% else %}"it-IT"{% endif %},
       "author": {
         "@type": "Person",
-        "name": {{ page.author | default: site.author.name | jsonify }},
-        "url": "https://antoniotrento.net/biografia/"
+        "name": {{ article_author | jsonify }}{% if article_author == site.author.name %},
+        "@id": {{ author_id | jsonify }},
+        "url": {{ author_url | jsonify }}{% endif %}
       },
       "publisher": {
         "@type": "Person",
-        "name": "Antonio Trento",
-        "url": "https://antoniotrento.net/"
+        "@id": {{ author_id | jsonify }},
+        "name": {{ site.author.name | jsonify }},
+        "url": {{ author_url | jsonify }}
       },
       "image": {{ page.image | default: site.og_image | absolute_url | jsonify }},
       "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
@@ -136,8 +142,9 @@
   "inLanguage": {% if lang == 'en' %}"en-US"{% else %}"it-IT"{% endif %},
   "publisher": {
     "@type": "Person",
-    "name": "Antonio Trento",
-    "url": "https://antoniotrento.net/"
+    "@id": {{ author_id | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ author_url | jsonify }}
   }
 }
 </script>

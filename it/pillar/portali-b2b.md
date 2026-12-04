@@ -8,6 +8,7 @@ title: "Portali, B2B e aree riservate"
 description: "Listini, ordini, aree clienti e dossier: i portali self-service che fanno ricavo invece di un altro PDF via email."
 image: /assets/images/pillars/portali-b2b.jpg
 alt_url: /en/pillar/b2b-portals/
+last_modified_at: 2026-08-19
 ---
 
 C'è un momento preciso, in tante aziende, in cui il cliente chiede una cosa semplice — «posso vedere i miei prezzi?», «posso rifare l'ordine di sempre?», «a che punto è la mia pratica?» — e la risposta è un allegato via email. Un PDF del listino, un Excel degli ordini, una cartella condivisa con i documenti. Funziona, in un certo senso. Ma ogni allegato è un pezzo di lavoro che stai facendo tu al posto del cliente, ed è margine che lasci sul tavolo: ore di back-office, errori di prezzo, ordini persi, clienti che si stufano di aspettare. Questa guida raccoglie gli articoli su come trasformare quegli allegati in un **portale**: un'area riservata dove il cliente fa da solo ciò che oggi fa fare a te, e tu smetti di essere il collo di bottiglia.

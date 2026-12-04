@@ -8,6 +8,7 @@ title: "Cruscotti, KPI e decisioni sui dati"
 description: "Numeri sparsi in sei software, report in ritardo, decisioni a naso: come avere UN cruscotto e prodotti dati che il titolare apre davvero."
 image: /assets/images/pillars/prodotti-dati.jpg
 alt_url: /en/pillar/data-products/
+last_modified_at: 2026-08-18
 ---
 
 I numeri della tua azienda esistono. Il problema è che vivono in sei posti diversi — gestionale, e-commerce, fogli, banca, ads, teste delle persone — e nessuno di questi posti parla con gli altri. Così ogni domanda semplice («come stiamo andando?») diventa una piccola indagine, e ogni decisione importante finisce presa sul mese scorso invece che su ieri. Questa guida raccoglie gli articoli su come trasformare quei dati sparsi in **un cruscotto e dei prodotti dati** che il titolare apre davvero, ogni mattina, in venti secondi.

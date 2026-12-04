@@ -172,9 +172,9 @@ Questa settimana: **scrivi** i file. `date:` e nome file = data del piano (futur
 | 3 | Homepage e hero contano solo post `date <= oggi` | `_layouts/home.html`, `_includes/home-hero.html` |
 | 4 | Stub pillar (`image:` assente) fuori sitemap | `sitemap: false` nei file `it/pillar/` e `en/pillar/` |
 | 5 | Stub pillar `noindex, follow` | `_includes/seo.html` |
-| 6 | hreflang solo se `alt_url` esiste come pagina/post | `_includes/seo.html` |
+| 6 | hreflang con traduzione pubblicata, indicizzabile e reciproca | `_includes/seo.html` |
 | 7 | JSON-LD `BlogPosting` + `BreadcrumbList` sui post; `CollectionPage` sulle guide vive; `WebSite` su home/indice | `_includes/seo.html` |
-| 8 | Canonical, og, twitter, x-default `/it/` | già c’era, restano |
+| 8 | Canonical, Open Graph, Twitter; `x-default` sulla variante IT della coppia | `_includes/seo.html` |
 | 9 | Root `/` `noindex` + redirect | `index.html` |
 | 16 | Rebuild mattutino per i post datati nel futuro | `.github/workflows/drip-publish.yml` |
 
@@ -220,7 +220,7 @@ Coda già scritta, da accendere alle date del playbook sez. 9: documenti-flussi 
 
 - Obbligatorio `alt_url:` verso il twin **che esiste**.
 - Se manca il twin: niente alternate sull’altra lingua (niente 404 in Search Console).
-- `x-default` = `/it/`.
+- `x-default` punta alla variante IT della coppia. Le pagine senza traduzione reciproca e indicizzabile non emettono hreflang.
 
 ---
 

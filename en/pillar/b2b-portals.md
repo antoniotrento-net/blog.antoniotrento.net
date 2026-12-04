@@ -8,6 +8,7 @@ title: "Portals, B2B and customer areas"
 description: "Price lists, orders, customer areas and dossiers: self-service portals that generate revenue instead of another PDF via email."
 image: /assets/images/pillars/portali-b2b.jpg
 alt_url: /it/pillar/portali-b2b/
+last_modified_at: 2026-08-19
 ---
 
 There is a precise moment, in many companies, when the customer asks for a simple thing — "can I see my prices?", "can I place my usual order?", "what's the status of my file?" — and the answer is an email attachment. A PDF of the price list, an Excel of the orders, a shared folder with the documents. It works, in a sense. But every attachment is a piece of work you are doing instead of the customer, and it's margin you are leaving on the table: back-office hours, pricing errors, lost orders, customers getting tired of waiting. This guide collects the articles on how to turn those attachments into a **portal**: a restricted area where the customer does by themselves what today they make you do, and you stop being the bottleneck.
