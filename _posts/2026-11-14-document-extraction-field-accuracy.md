@@ -15,7 +15,7 @@ related: [/en/blog/company-pdf-search/, /en/blog/imap-pec-invoice-agent/]
 
 A system can extract the correct total almost every time and still send the wrong document number to your ERP. Average accuracy tells you little about how much work is left for the accounts team. When I measured extraction in [DataUnchain](https://antoniotrento.net/portfolio/dataunchain/), I separated three questions: how many files get processed, how many fields come out correctly and which values can be exported after review.
 
-### Start with the denominator
+## Start with the denominator
 
 The local prototype was benchmarked on **219 synthetic documents**. The corpus included clean files and files degraded with noise, rotation and stamps. That makes the test repeatable. To estimate performance on a company's documents, I would also use a sample of its scans, suppliers and formats.
 
@@ -31,13 +31,13 @@ In the report, document classification and reference number have a denominator o
 
 The two amounts depend on the stated tolerance. That 94/94 means each evaluated value was within fifty cents of the reference. If your ERP needs an exact match to the cent, measure that too. For identifiers, I would compare exact values after agreeing on normalization with the people who import the data. A prefix or a leading zero may be part of the key.
 
-### A plausible value can belong to the wrong field
+## A plausible value can belong to the wrong field
 
 In the test, net pay was identified in all 35 payslips evaluated. Gross pay was identified correctly in 19. The issue noted in the report was recognizing the different labels used on payslips. A number can be legible and still come from a different line than the one you need. A numeric format check alone would let it through.
 
 This is why I distinguish **missing field**, **different value** and **processing failure** in the results. For a missing field, I can add examples of labels to the test set. For a different value, I need to review the reference and the comparison rule. A processing failure calls for a way to reopen the document or pass it to someone who can check it.
 
-### Measure what happens after extraction
+## Measure what happens after extraction
 
 In the current DataUnchain workflow, delivery notes and packing lists go through a review queue. The ERP CSV is generated from the approved revision. The benchmark above describes the prototype and its corpus. The current workflow illustrates where to put the check before anyone uses the extracted data downstream.
 

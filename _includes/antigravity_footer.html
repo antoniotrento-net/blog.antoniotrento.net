@@ -22,7 +22,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-20 w-full lg:w-auto">
       <div>
-        <h4 class="font-bold mb-4">{% if lang == 'it' %}Blog{% else %}Blog{% endif %}</h4>
+        <h2 class="font-bold mb-4">{% if lang == 'it' %}Blog{% else %}Blog{% endif %}</h2>
         <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
           <li><a href="{{ '/it/' | relative_url }}" class="hover:text-brand-black dark:hover:text-white transition-colors">Italiano</a></li>
           <li><a href="{{ '/en/' | relative_url }}" class="hover:text-brand-black dark:hover:text-white transition-colors">English</a></li>
@@ -34,7 +34,7 @@
         </ul>
       </div>
       <div>
-        <h4 class="font-bold mb-4">{% if lang == 'it' %}Sito principale{% else %}Main site{% endif %}</h4>
+        <h2 class="font-bold mb-4">{% if lang == 'it' %}Sito principale{% else %}Main site{% endif %}</h2>
         <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
           <li><a href="{{ site.main_site }}/portfolio/" class="hover:text-brand-black dark:hover:text-white transition-colors">Portfolio</a></li>
           <li><a href="{{ site.main_site }}/biografia/" class="hover:text-brand-black dark:hover:text-white transition-colors">{% if lang == 'it' %}Biografia{% else %}Bio{% endif %}</a></li>
@@ -42,7 +42,7 @@
         </ul>
       </div>
       <div>
-        <h4 class="font-bold mb-4">{% if lang == 'it' %}Legale{% else %}Legal{% endif %}</h4>
+        <h2 class="font-bold mb-4">{% if lang == 'it' %}Legale{% else %}Legal{% endif %}</h2>
         <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
           <li><a href="{{ site.main_site }}/privacy-policy/" class="hover:text-brand-black dark:hover:text-white transition-colors">Privacy</a></li>
           <li><a href="{{ site.main_site }}/cookie-policy/" class="hover:text-brand-black dark:hover:text-white transition-colors">Cookie</a></li>

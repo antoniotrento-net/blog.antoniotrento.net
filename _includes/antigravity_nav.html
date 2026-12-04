@@ -2,10 +2,14 @@
 {%- if lang == 'it' -%}
   {%- assign nav_items = site.data.navigation_it -%}
   {%- assign home_url = '/it/' -%}
+  {%- assign alternate_home = '/en/' -%}
 {%- else -%}
   {%- assign nav_items = site.data.navigation_en -%}
   {%- assign home_url = '/en/' -%}
+  {%- assign alternate_home = '/it/' -%}
 {%- endif -%}
+
+{%- assign language_switch_url = include.translation.url | default: alternate_home | relative_url -%}
 
 <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md" id="navbar">
   <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -52,10 +56,10 @@
         {% if lang == 'it' %}
         <span class="text-brand-blue">IT</span>
         <span class="text-gray-400">|</span>
-        <a href="{{ page.alt_url | default: page.url | replace: '/it/', '/en/' | relative_url }}"
+        <a href="{{ language_switch_url }}" hreflang="en" aria-label="{% if include.translation %}Versione in inglese{% else %}Home del blog in inglese{% endif %}"
           class="text-gray-500 hover:text-brand-black dark:hover:text-white transition-colors">EN</a>
         {% else %}
-        <a href="{{ page.alt_url | default: page.url | replace: '/en/', '/it/' | relative_url }}"
+        <a href="{{ language_switch_url }}" hreflang="it" aria-label="{% if include.translation %}Italian version{% else %}Italian blog home{% endif %}"
           class="text-gray-500 hover:text-brand-black dark:hover:text-white transition-colors">IT</a>
         <span class="text-gray-400">|</span>
         <span class="text-brand-blue">EN</span>
@@ -89,9 +93,9 @@
   <div class="flex items-center gap-4 mt-6 text-xl font-bold uppercase tracking-wide">
     {% if lang == 'it' %}
     <span class="text-brand-blue border-b-2 border-brand-blue">Italiano</span>
-    <a href="{{ page.alt_url | default: page.url | replace: '/it/', '/en/' | relative_url }}" class="text-gray-500" onclick="toggleMobileMenu()">English</a>
+    <a href="{{ language_switch_url }}" hreflang="en" aria-label="{% if include.translation %}Versione in inglese{% else %}Home del blog in inglese{% endif %}" class="text-gray-500" onclick="toggleMobileMenu()">English</a>
     {% else %}
-    <a href="{{ page.alt_url | default: page.url | replace: '/en/', '/it/' | relative_url }}" class="text-gray-500" onclick="toggleMobileMenu()">Italiano</a>
+    <a href="{{ language_switch_url }}" hreflang="it" aria-label="{% if include.translation %}Italian version{% else %}Italian blog home{% endif %}" class="text-gray-500" onclick="toggleMobileMenu()">Italiano</a>
     <span class="text-brand-blue border-b-2 border-brand-blue">English</span>
     {% endif %}
     <button onclick="toggleTheme()" class="ml-4 w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center" aria-label="Toggle Theme">

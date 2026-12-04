@@ -31,25 +31,17 @@
 <meta name="twitter:description" content="{{ seo_description }}">
 <meta name="twitter:image" content="{{ page.image | default: site.og_image | absolute_url }}">
 
-{%- if page.lang and seo_noindex == false and page.alt_url -%}
-  {%- assign alt_lang = 'en' -%}
-  {%- if lang == 'en' -%}{%- assign alt_lang = 'it' -%}{%- endif -%}
-  {%- if page.layout == 'post' -%}
-    {%- assign alt_hit = site.posts | where: 'url', page.alt_url | first -%}
-  {%- else -%}
-    {%- assign alt_hit = site.pages | where: 'url', page.alt_url | first -%}
-  {%- endif -%}
-  {%- if alt_hit.layout == 'pillar' and alt_hit.image == nil -%}
-    {%- assign alt_hit = nil -%}
-  {%- endif -%}
-  {%- if alt_hit and alt_hit.sitemap != false and alt_hit.lang == alt_lang and alt_hit.alt_url == page.url %}
-    {%- assign default_url = page.url -%}
-    {%- if lang != site.default_lang -%}{%- assign default_url = alt_hit.url -%}{%- endif %}
+{%- assign seo_translation = include.translation -%}
+{%- if seo_translation.layout == 'pillar' and seo_translation.image == nil -%}
+  {%- assign seo_translation = nil -%}
+{%- endif -%}
+{%- if page.lang and seo_noindex == false and seo_translation and seo_translation.sitemap != false %}
+  {%- assign default_url = page.url -%}
+  {%- if lang != site.default_lang -%}{%- assign default_url = seo_translation.url -%}{%- endif %}
 <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
-<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_hit.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ seo_translation.lang }}" href="{{ seo_translation.url | absolute_url }}">
 <link rel="alternate" hreflang="x-default" href="{{ default_url | absolute_url }}">
-<meta property="og:locale:alternate" content="{% if alt_lang == 'en' %}en_US{% else %}it_IT{% endif %}">
-  {%- endif %}
+<meta property="og:locale:alternate" content="{% if seo_translation.lang == 'en' %}en_US{% else %}it_IT{% endif %}">
 {%- endif %}
 
 {%- assign author_url = site.main_site | append: '/' -%}

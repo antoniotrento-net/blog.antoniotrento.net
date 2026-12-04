@@ -25,7 +25,7 @@ author:
   email: "info@antoniotrento.net"
   bio: "System Architect & AI Integrator"
 
-# Lingue gestite. La prima è la default (x-default punta a /it/).
+# Lingue gestite. x-default punta alla variante della lingua predefinita.
 languages: ["it", "en"]
 default_lang: "it"
 

@@ -15,7 +15,7 @@ related: [/it/blog/ocr-fattura-elettronica-accuratezza/, /it/blog/json-schema-to
 
 Se un sistema restituisce quasi sempre il totale corretto, ma ogni tanto consegna al gestionale il numero di documento sbagliato, il dato medio non ti dice quanto lavoro resterà in amministrazione. Quando ho misurato l’estrazione in [DataUnchain](https://antoniotrento.net/portfolio/dataunchain/), ho separato tre domande: quanti file vengono elaborati, quanti campi risultano corretti e quali dati possono essere esportati dopo il controllo.
 
-### Parti dal denominatore
+## Parti dal denominatore
 
 Il benchmark del prototipo locale ha usato **219 documenti sintetici**. Il corpus includeva documenti puliti e documenti degradati con rumore, rotazioni e timbri. Perciò il test è ripetibile, ma per stimare il comportamento sui documenti di un’azienda serve anche un campione delle sue scansioni, dei suoi fornitori e dei suoi formati.
 
@@ -31,13 +31,13 @@ Nel report, classificazione e numero di riferimento hanno 206 documenti come den
 
 I due importi richiedono la tolleranza indicata: quel 94/94 dice che ogni valore valutato era entro cinquanta centesimi dal riferimento. Se il gestionale richiede corrispondenza al centesimo, va misurata anche quella. Per un identificativo userei un confronto esatto dopo una normalizzazione concordata con chi importa i dati. Un prefisso o uno zero iniziale possono far parte della chiave.
 
-### Un valore plausibile può appartenere al campo sbagliato
+## Un valore plausibile può appartenere al campo sbagliato
 
 Nel test, il netto è stato individuato in tutte le 35 buste paga valutate. Il lordo è riuscito in 19. Il problema annotato riguarda il riconoscimento delle diverse etichette: una cifra può essere leggibile e appartenere comunque a una voce diversa da quella richiesta. Un controllo del formato numerico, da solo, la lascerebbe passare.
 
 È il motivo per cui nei risultati distinguo **campo mancante**, **valore diverso** ed **errore di elaborazione**. Al primo posso rispondere aggiungendo esempi di etichette al set di test. Al secondo serve rivedere il valore di riferimento e la regola di confronto. L’ultimo richiede una procedura per riaprire il documento o passarlo a chi lo può verificare.
 
-### Misura anche ciò che succede dopo l’estrazione
+## Misura anche ciò che succede dopo l’estrazione
 
 Nel flusso DataUnchain attuale, DDT e packing list passano da una coda di revisione. Il CSV gestionale si genera a partire dalla revisione approvata. Il benchmark citato descrive il prototipo e il suo corpus, mentre il flusso attuale mostra dove collocare il controllo prima che il dato venga riutilizzato.
 

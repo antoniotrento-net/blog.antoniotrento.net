@@ -140,8 +140,8 @@ _data/
   navigation_it.yml / navigation_en.yml
   pillars.yml          cluster; in index: prodotti-dati, app-interne, portali-b2b. Hubs scritti + cover, ancora sitemap:false: comprare-software, web-prodotto, documenti-flussi, prenotazioni-agenda
   site_links.yml
-_layouts/              default, home, post, pillar, guides
-_includes/             seo.html (noindex stub + hreflang se twin esiste)
+_layouts/              default assembla pagina, navigazione e SEO; home, post, pillar e guides lo ereditano
+_includes/             seo.html emette hreflang per le coppie indicizzabili
 _posts/                YYYY-MM-DD-slug.md  lang: it|en
 it/  en/               home, guide, pillar
 _piano_editoriale/     guide + CSV (exclude Jekyll)

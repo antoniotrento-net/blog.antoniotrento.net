@@ -220,6 +220,7 @@ Coda già scritta, da accendere alle date del playbook sez. 9: documenti-flussi 
 
 - Obbligatorio `alt_url:` verso il twin **che esiste**.
 - Se manca il twin: niente alternate sull’altra lingua (niente 404 in Search Console).
+- Il selettore lingua usa la traduzione se esiste ed è reciproca. In sua assenza apre la home nella lingua richiesta.
 - `x-default` punta alla variante IT della coppia. Le pagine senza traduzione reciproca e indicizzabile non emettono hreflang.
 
 ---
