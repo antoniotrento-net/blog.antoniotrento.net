@@ -29,6 +29,20 @@ CSV: delimiter `;`. Colonne: `titolo`, `keyword_principale`, `keyword_secondarie
 
 ---
 
+## Revisione dei contenuti
+
+[Inventario della revisione](_piano_editoriale/revisione-indicizzazione.csv) con coppie IT/EN, priorità editoriale e possibili accorpamenti. I campi di Search Console si compilano dall'export prima di decidere le esclusioni e i redirect.
+
+La [coda dei casi reali](_piano_editoriale/coda-casi-reali.json) raccoglie fonti pubbliche e proposte per le prossime riscritture. Per ottenere il brief del primo caso disponibile:
+
+```text
+python _piano_editoriale/prepara-brief.py
+```
+
+Si può indicare l'ID del caso come argomento. Il comando legge il calendario e stampa un brief per l'autore. Le revisioni si pubblicano su `main` dopo i controlli, con al massimo una coppia IT/EN a settimana per questa coda. La coda opera in preparazione e Drip publish continua a seguire le date già previste per i post in calendario.
+
+---
+
 ## Azioni Search Console (le fa Antonio, non il codice)
 
 Spuntale in [`_piano_editoriale/seo-mappa.md`](_piano_editoriale/seo-mappa.md) quando sono fatte. Qui il riassunto così non si perdono.

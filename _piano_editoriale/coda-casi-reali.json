@@ -1,0 +1,61 @@
+[
+  {
+    "id": "dataunchain-accuratezza",
+    "status": "published",
+    "slug": "accuratezza-estrazione-documenti-campi",
+    "sources": [
+      "https://antoniotrento.net/portfolio/dataunchain/"
+    ],
+    "focus": "Accuratezza per campo, copertura e revisione. Identificare il corpus sintetico e il benchmark storico."
+  },
+  {
+    "id": "nesso-copia-incolla",
+    "status": "published",
+    "slug": "app-interna-aziendale-copia-incolla",
+    "sources": [
+      "https://github.com/nessocrm/nessocrm",
+      "https://antoniotrento.net/portfolio/nesso/"
+    ],
+    "focus": "Priorità dei campi, chiavi composte, anteprima e casi sintetici."
+  },
+  {
+    "id": "telario-sito-prodotto",
+    "status": "published",
+    "slug": "sito-vetrina-vs-prodotto-digitale",
+    "sources": [
+      "https://github.com/telario/telario",
+      "https://antoniotrento.net/portfolio/telario/"
+    ],
+    "focus": "Elaborazione locale, stato di sessione, esportazione e limiti del formato."
+  },
+  {
+    "id": "vibeissue-github-issues",
+    "status": "queued",
+    "slug": "agente-ai-github-issues",
+    "sources": [
+      "https://github.com/vibeissue/vibeissue",
+      "https://pypi.org/project/vibeissue/0.1.0/"
+    ],
+    "focus": "Mostrare un esempio sintetico di issue riproducibile, con esito verificabile nel tracker pubblico. Descrivere i comandi e i limiti attestati dal rilascio, senza contare come adozione le installazioni sconosciute."
+  },
+  {
+    "id": "qwibo-trascrizione-locale",
+    "status": "queued",
+    "slug": "trascrizione-audio-offline-windows",
+    "sources": [
+      "https://github.com/qwibo/qwibo",
+      "https://antoniotrento.net/portfolio/qwibo/"
+    ],
+    "focus": "Confrontare testo e sottotitoli SRT a partire dalla stessa registrazione pubblica o sintetica. Separare trascrizione locale, requisiti e riassunti opzionali."
+  },
+  {
+    "id": "kinetic-workflow-salesforce",
+    "status": "queued",
+    "slug": "mcp-salesforce-agente-produzione",
+    "sources": [
+      "https://github.com/KineticMCP/kinetic-core",
+      "https://antoniotrento.net/portfolio/kinetic-core/"
+    ],
+    "focus": "Partire da un esempio documentato di integrazione Salesforce. Separare le funzioni del client Python da quelle proposte per l'agente e distinguere sandbox e produzione."
+  }
+]
