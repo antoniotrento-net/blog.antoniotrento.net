@@ -3,7 +3,7 @@
 Leggi **questo file per intero** prima di creare o modificare un markdown in `_posts/`.
 Non improvvisare date, permalink o “pubblico tutto oggi”.
 
-SEO di contesto (Search Console, noindex archivio vecchio): `_piano_editoriale/seo-mappa.md`.
+Per Search Console e lo stato dell’archivio ritirato, vedi [la mappa SEO](seo-mappa.md).
 Questo file è il **manuale di produzione**.
 
 Le pillar **non** si accendono da sole. Dopo un lotto di post (e a fine cluster) **controlla** se quella guida è ancora stub o va messa in index: sezione 9.
@@ -20,7 +20,7 @@ Oggi, quando è stato scritto il playbook: **19 agosto 2026**.
 Puoi (e devi, se i tempi sono stretti) preparare molti `.md` in una settimana.
 **Non** devono comparire tutti in sitemap lo stesso giorno.
 
-Se metti `date:` = oggi (o una data già passata) su 20 file e fai push, al prossimo build di GitHub Pages **tutti** vanno online. È la stessa dinamica della fattoria 2025–2026 su `antoniotrento.net` (256 pezzi a stampo, impression azzerate nel 2026). Non ripeterla.
+Se metti `date:` = oggi (o una data già passata) su 20 file e fai push, al prossimo build di GitHub Pages **tutti** vanno online. L’archivio 2025–2026 di `antoniotrento.net` è un precedente di pubblicazione in serie ed è stato ritirato.
 
 Date **future** + `future: false` nel `_config.yml` = il file sta nel repo, **non** nel sito, **non** nella sitemap, finché non arriva quel giorno **e** GitHub Pages ricostruisce.
 
@@ -223,7 +223,7 @@ Obbligatorio nel pezzo:
 4. Link interno alla **pillar** e a 1–2 post correlati già online (o `related:`).
 5. Tono diretto, un po’ pungente, concreto. Niente magazine, niente tutorial astratto.
 
-Vietato (è la fattoria deindicizzata su antoniotrento.net):
+Evita gli schemi usati nell’archivio ritirato di `antoniotrento.net`.
 
 - Titoli a stampo: «Sviluppo di agenti AI per la gestione di X».
 - Copione fisso: Cos’è → Come funziona → Vantaggi e sfide → FAQ → Conclusione.
@@ -263,7 +263,7 @@ Push su `main` → Pages build. Se `date:` è futura, il post **non** compare co
 - `CNAME`, `robots.txt`, `url:` / `baseurl:` in `_config.yml`.
 - `future: false` (se lo togli, i file futuri escono tutti).
 - `.github/workflows/drip-publish.yml` (a meno di un bug chiaro).
-- I 256 post e la sitemap del **sito principale** (`antoniotrento-net.github.io`): archivio `noindex`. Non 301 verso il blog nuovo. Non rianimare quella fattoria.
+- Gli URL ritirati del sito principale conservano la risposta HTTP `404`. Gli articoli attuali si pubblicano in questo repo. [Stato dell’archivio](../README.md#b-archivio-ritirato-sul-sito-principale)
 - Guide pillar stub: niente `image:` + togliere `sitemap: false` se il corpo è ancora un paragrafo. Vedi seo-mappa.
 
 ---
@@ -340,7 +340,7 @@ Un post può (e deve) avere `pillar: web-prodotto` anche se quella guida è anco
 | Copertina IT e EN file diversi | spreco; il path è uno, slug IT |
 | Riscrivere un post `written` cambiando permalink | rompi URL già eventualmente in giro |
 | Lanciare Drip publish 40 volte | inutile; non accelera Google |
-| Disallow in robots.txt sull’archivio vecchio | Google non rilegge il noindex |
+| Bloccare gli URL ritirati in `robots.txt` | Google deve poterli scansionare per rilevare i `404` |
 | Copiare lo stesso H2 su tutta la serie B | classificato di nuovo come fattoria, stavolta su questo dominio |
 
 ---

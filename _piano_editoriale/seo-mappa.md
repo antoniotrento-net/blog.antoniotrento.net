@@ -73,7 +73,7 @@ Cosa fa salire «rilevata» → «indicizzata» **fuori** da GSC: drip; link int
 
 Anchor più frequenti: «gli articoli nuovi sono sul blog» · «blog» · il teaser dashboard («hai i dati…»).
 
-Le altre due card in home (`gestione-soci-associazione-software`, `software-locale-ristorazione-magazzino`) **ci sono nel HTML** ma GSC non le ha ancora contate come destinazione. È il recrawl della home del principale, non un buco da tappettare con «Richiedi». **Non** spargere link dal principale verso le 100+ URL (sembra doorway, e l’archivio vecchio è noindex).
+Le altre due card in home (`gestione-soci-associazione-software`, `software-locale-ristorazione-magazzino`) **ci sono nel HTML** ma GSC non le ha ancora contate come destinazione. È il recrawl della home del principale, non un buco da tappettare con «Richiedi». **Non** spargere link dal principale verso le 100+ URL.
 
 **Interni — totale 13** (sottografo che Google ha già visto, non il grafo vero del sito):
 
@@ -90,10 +90,9 @@ Lettura: i 19 esterni spiegano perché `/it/` e il post dashboard sono in index.
 
 ### 2. Search Console — sito principale (stesso giro)
 
-- [ ] Proprietà `https://antoniotrento.net/`
-- [ ] Re-invia `https://antoniotrento.net/sitemap.xml` (ora **senza** i 256 post)
-- [ ] Non chiedere l’indicizzazione delle URL vecchie. Il `noindex` si prende da solo, in settimane
-- [ ] Non cancellare `/blog/` e non fare 301 di massa verso home o verso il blog nuovo
+- [x] Ritirati 255 articoli e 13 URL dell’archivio, verificati con HTTP `404` il 5 dicembre 2026. [Commit e backup](../README.md#b-archivio-ritirato-sul-sito-principale)
+- [ ] Controlla le azioni manuali nella proprietà `https://antoniotrento.net/`.
+- [ ] Reinvia `https://antoniotrento.net/sitemap.xml` e verifica qualche URL ritirato nel report Pagine.
 
 ### 3. Come pubblichi da ora (goccia-a-goccia)
 
@@ -109,7 +108,7 @@ Questa settimana **prepari i file**. Non devono andare tutti online. `future: fa
 
 ### 4. Non toccare
 
-Permalink dei post, `CNAME`, `robots.txt`, `url:` in `_config.yml`. Non `Disallow` l’archivio vecchio in robots.txt (Google deve leggere il noindex).
+Permalink dei post, `CNAME`, `robots.txt`, `url:` in `_config.yml`. Lascia scansionabili gli URL ritirati sul sito principale perché Google possa leggere la risposta HTTP `404`.
 
 ---
 
@@ -187,9 +186,7 @@ Questa settimana: **scrivi** i file. `date:` e nome file = data del piano (futur
 | 12 | «Vedi tutti gli articoli» in home | `index.html` sezione `#blog` |
 | 13 | `relative_url` non spezza gli URL `https://` | `_includes/antigravity_nav.html` |
 | 14 | Home: 3 card fisse del blog nuovo (niente loop `site.posts`) | `antoniotrento-net.github.io/index.html` |
-| 15 | Archivio vecchio `noindex, follow` + fuori sitemap | post layout, `/blog/`, `sitemap.xml` |
-
-`/blog/` sul principale **resta online** (archivio). `noindex, follow`. Non cancellarlo: ha URL già in giro. La nav non ci punta più.
+| 15 | Archivio legacy ritirato. Articoli e paginazione rispondono con HTTP `404`. | [Ritiro dell’archivio](../README.md#b-archivio-ritirato-sul-sito-principale) |
 
 ### Aperti (quando sei pronto)
 

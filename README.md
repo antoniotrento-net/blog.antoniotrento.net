@@ -60,19 +60,11 @@ Spuntale in [`_piano_editoriale/seo-mappa.md`](_piano_editoriale/seo-mappa.md) q
 7. Non bombardare «richiedi indicizzazione» su 29, 100 o 127 URL.
 8. Next GSC: **Performance** (baseline sulle 10). Link già ok (19 esterni da antoniotrento.net, 13 interni nel sottografo indicizzato) — log sez. **1c**. Rilettura Pagine ogni 2–4 settimane. Max 1–2 ispezioni extra, non ora. Non dump di link dal principale.
 
-### B. Fattoria vecchia — `https://antoniotrento.net/` (delistare)
+### B. Archivio ritirato sul sito principale
 
-Già fatto nel codice (repo `antoniotrento-net.github.io`): i ~256 post hanno `noindex, follow`; non sono in sitemap; `/blog/` è archivio noindex; la home non li teaser più.
+Il 5 dicembre 2026 sono stati ritirati i 255 articoli legacy di `antoniotrento.net` e i 13 URL dell’archivio, compresi `/blog/` e la paginazione. Tutti i 268 URL sono stati verificati con risposta HTTP `404`. I sorgenti sono conservati nel branch di backup. [Commit del ritiro `8065e6e`](https://github.com/antoniotrento-net/antoniotrento-net.github.io/commit/8065e6e) · [Backup `backup/pre-ritiro-legacy-20261205`](https://github.com/antoniotrento-net/antoniotrento-net.github.io/tree/backup/pre-ritiro-legacy-20261205)
 
-Cosa resta da fare **in Search Console** sulla proprietà `https://antoniotrento.net/`:
-
-1. Re-invia la sitemap `https://antoniotrento.net/sitemap.xml` (ora **senza** i 256 post).
-2. **Non** usare «Richiedi indicizzazione» sulle URL vecchie: le faresti rivedere come se volessi che salgano.
-3. **Non** cancellare i file e **non** fare 301 di massa verso `/` o verso `blog.antoniotrento.net` (doorway / soft 404).
-4. Non `Disallow` in `robots.txt` quei post: Google deve poterli **rileggere** per vedere il `noindex`.
-5. Aspetta settimane. Il noindex toglie dai risultati dopo il recrawl, non in un’ora.
-6. Opzionale, se vuoi nasconderle prima: Search Console → **Removals** (rimozioni temporanee, ~6 mesi). I post **non** stanno tutti sotto `/blog/` (permalink `/:title/`), quindi non basta un prefisso `/blog/`. Meglio lasciare il noindex. Removals non sostituisce il noindex.
-7. Controlla **Pagine** (indicizzazione): col tempo le URL vecchie devono passare a «Esclusa / esclusa dal tag noindex». Non serve ispezionarle tutte.
+In Search Console, usa la proprietà di `antoniotrento.net` per controllare le azioni manuali, reinviare la sitemap e verificare a campione i `404` dopo la nuova scansione. Mantieni gli URL ritirati raggiungibili dai crawler così Google può leggere il codice HTTP.
 
 ---
 
@@ -127,7 +119,7 @@ related: [/it/blog/altro/]
 ---
 ```
 
-Qualità: problema concreto, numeri, è-per-te / non-è-per-te, link alla pillar. Vietato lo stampo «Sviluppo di agenti AI per X» / Cos’è / Vantaggi / FAQ (è la fattoria deindicizzata sul sito principale).
+Qualità: problema concreto, numeri, è-per-te / non-è-per-te, link alla pillar. Vietato lo stampo «Sviluppo di agenti AI per X» / Cos’è / Vantaggi / FAQ (era lo stampo usato nell’archivio ritirato del sito principale).
 
 ---
 
